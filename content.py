@@ -1,145 +1,253 @@
-# content.py — the day's news as structured data.
-# Saturday 5 December 2026, stage 1 (built ~09:00-10:30 UTC).
-# Every story was verified against a primary wire or official source;
-# the audit trail lives in SOURCES.md in the build workspace.
+# content.py — Saturday 5 December 2026, stage 2 (update pass).
+# Structured content for THE DAY'S WORLD, news-image-20261205.
+# All facts verified against primary wires / official sources; the
+# sourcing record lives in ../SOURCES.md (stage 1) plus the stage-2
+# handover notes. Numbers below are the day's CLOSES and final
+# outcomes, not stage 1's intraday figures.
 
-MASTHEAD = "THE WORLD IN ONE DAY"
-MASTHEAD_R = "ONE PAGE - ONE DAY - SATURDAY EDITION"
+PAPER_NAME = "THE DAY'S WORLD"
 DATE_LINE = "SATURDAY 5 DECEMBER 2026"
-SUBHEAD = "Hostages at a Balochistan mine - Gambia votes - Fort Hood execution day"
-REGION_LINE = ("21 STORIES - ASIA 5 - EUROPE 5 - MIDDLE EAST 2 - AFRICA 2 - "
-               "OCEANIA 2 - N. AMERICA 1 - GLOBAL 3 - S. PACIFIC 1")
+SUBHEAD = ("Hostages executed at Reko Diq and the mine shut - a U.S. pilot "
+           "safe as claims clash over his downed jet - the Army's first "
+           "execution since 1961")
 
+# THE DAY IN NUMBERS — (figure, caption, story number it belongs to)
 NUMBERS = [
-    ("30", "HOSTAGES REPORTED AT REKO DIQ"),
-    ("1.1M", "REGISTERED VOTERS IN GAMBIA"),
-    ("65 YRS", "SINCE A US MILITARY EXECUTION"),
-    ("$43,300", "BITCOIN'S SATURDAY LOW"),
-    ("M6.1", "PACIFIC QUAKE, 05:49 UTC"),
-    ("19,863", "VOTES IN THE NZ RECOUNT"),
+    ("16", "KILLED AT REKO DIQ, 8 OF THEM EXECUTED HOSTAGES", 1),
+    ("$40,833", "BITCOIN'S SATURDAY LOW (CLOSED $43,018)", 4),
+    ("$4.37BN", "CRYPTO LIQUIDATIONS ON SATURDAY", 4),
+    ("3", "WORLD RECORDS IN BEIJING'S SHORT-COURSE FINALS", 8),
+    ("65 YEARS", "SINCE THE LAST U.S. MILITARY EXECUTION", 3),
+    ("55.6%", "BARROW'S SHARE OF GAMBIA'S COUNT SO FAR", 6),
 ]
 
+# UTC TIMELINE — (time label, text, story number on the page)
 TIMELINE = [
-    ("OVERNIGHT", "Riyadh missile downed"),
-    ("OVERNIGHT", "Reko Diq stormed"),
-    ("05:49 UTC", "M6.1 quake"),
-    ("08:00 GMT", "Gambia polls open"),
-    ("17:00 GMT", "Gambia polls close"),
-    ("19:00 UTC", "Fort Hood execution"),
+    ("05:49 UTC", "M6.1 QUAKE, E. PACIFIC RISE", 13),
+    ("AFTERNOON", "3 WORLD RECORDS IN BEIJING", 8),
+    ("17:00 GMT", "GAMBIA POLLS CLOSE", 6),
+    ("19:17 UTC", "HASAN PRONOUNCED DEAD", 3),
+    ("21:00 UTC", "SPACEX LAUNCHES NROL-132", 21),
+    ("NIGHT", "REKO DIQ OPERATION ENDS", 1),
 ]
 
-# Featured stories 1-13. art kinds: scene_stat / scene / chart / split /
-# kpi_bar. pin = (lon, lat) of the story; pin_at = where the pin is
-# drawn when it is pushed off its spot over open sea (leader line back).
+# Featured stories. scene kinds: blast, air, fort, chart, nightdam,
+# split, sea, pool, rain, ballot, factory, clinic, quake.
+# pin: (lon, lat, expect) with expect in {"land", "edge", "sea"}.
 FEATURED = [
-    dict(n=1, region="ASIA", cert="REPORTED", src="Al Jazeera - Reuters - CNN",
-         headline="MILITANTS STORM REKO DIQ MINE, SEIZE HOSTAGES",
-         deck=("BLF fighters blasted the camp gate in Balochistan. "
-               "Officials say 5 are dead; a rescue operation is under way."),
-         why="Reko Diq is one of the world's largest undeveloped copper-gold deposits.",
-         caption="30 REPORTED HELD", art="scene_stat", preset="desert",
-         stat=("30", "HOSTAGES REPORTED", "2+ AUSTRALIANS AMONG THEM"),
-         pin=(65, 30)),
-    dict(n=2, region="AFRICA", cert="OFFICIAL", src="Reuters - AP",
-         headline="GAMBIA VOTES: BARROW BIDS FOR A THIRD TERM",
-         deck=("Polls opened at 08:00 GMT in a seven-candidate race. "
-               "Voters drop marbles into drums; results are due Sunday night."),
-         why="Nearly a fifth of recent arrivals in the Canary Islands were Gambian.",
-         caption="POLLS CLOSE 17:00 GMT", art="scene_stat", preset="day",
-         stat=("1.1M", "REGISTERED VOTERS", "7 CANDIDATES"),
-         pin=(-15, 13)),
-    dict(n=3, region="N. AMERICA", cert="OFFICIAL", src="Reuters",
-         headline="FORT HOOD SHOOTER FACES A FIRING SQUAD TODAY",
-         deck=("The Army's first execution in 65 years is set for 13:00 "
-               "Texas time, at the base where Hasan killed 13 in 2009."),
-         why="No US soldier has been executed since 1961; victims' families are due to attend.",
-         caption="SET FOR 19:00 UTC", art="scene_stat", preset="night",
-         stat=("13", "KILLED IN 2009", "FIRST SINCE 1961"),
-         pin=(-98, 31)),
-    dict(n=4, region="MIDDLE EAST", cert="CONFIRMED", src="Reuters - Arab News",
-         headline="MISSILE AND DRONE DOWNED OVER RIYADH",
-         deck="Third night of attacks on the capital region; the alert was lifted.",
-         caption="2 INTERCEPTED", art="scene", preset="night",
-         scene="intercept", pin=(47, 25), pin_at=(38, 20)),
-    dict(n=5, region="GLOBAL", cert="CONFIRMED", src="AFP - CoinGecko",
-         headline="BITCOIN'S ROUT DEEPENS TO A $43,300 LOW",
-         deck="$3.6bn of leveraged bets were liquidated in 24 hours.",
-         caption="-14% IN 24 HOURS", art="chart",
-         chart=[("THU WRAP", 59650), ("FRI EVE", 48234), ("SAT LOW", 43300)],
-         pin=(-74, 41)),
-    dict(n=6, region="OCEANIA", cert="OFFICIAL", src="Reuters",
-         headline="RECOUNT CONFIRMS LABOUR WIN IN NZ SEAT",
-         deck="McAnulty polls 19,863; National's path to power narrows.",
-         caption="19,863 VOTES", art="split",
-         split=[("RECOUNT", 19863), ("FIRST COUNT", 19688)],
-         pin=(172, -41), pin_at=(166, -40)),
-    dict(n=7, region="MIDDLE EAST", cert="REPORTED", src="Gaza Media Office - TRT World",
-         headline="RAIN FLOODS 12 GAZA CAMPS OVERNIGHT",
-         deck="1,000+ families hit as the winter storm soaks tent camps again.",
-         caption="4,000+ PEOPLE HIT", art="scene", preset="sea_dusk",
-         scene="rain", pin=(34, 31), pin_at=(18, 30)),
-    dict(n=8, region="S. PACIFIC", cert="OFFICIAL", src="USGS",
+    dict(no=1, region="ASIA", category="ATTACK", certainty="REPORTED",
+         headline="HOSTAGES EXECUTED AT REKO DIQ; MINE SHUT AS ARMY ENDS SIEGE",
+         deck=("Militants executed 8 hostages - 5 Pakistani, 2 South African, "
+               "1 Australian - before troops killed 7 attackers."),
+         why=("WHY IT MATTERS: the rest were freed and 1,000+ evacuated, but "
+              "Barrick has halted all work at the giant copper-gold project."),
+         banner="16 DEAD - ALL HOSTAGES FREED",
+         source="Reuters - Al Jazeera",
+         scene="blast", base="light",
+         pin=(62.4, 29.0, "land"),
+         figs=["16", "8", "1,000+"]),
+    dict(no=2, region="MIDDLE EAST", category="AIR CRASH", certainty="REPORTED",
+         headline="PILOT SAFE AS U.S. AND IRAN TRADE CLAIMS OVER DOWNED F-16",
+         deck=("CENTCOM confirms the pilot was rescued after Thursday's crash "
+               "near Hormuz. Washington suspects an Iranian missile."),
+         why=("WHY IT MATTERS: Tehran claims U.S. friendly fire and U.S. intel "
+              "sees no Iranian attack sign - no account is verified."),
+         banner="PILOT RESCUED - CAUSE DISPUTED",
+         source="CENTCOM - Reuters - CNN",
+         scene="air", base="light",
+         pin=(56.3, 26.6, "edge"),
+         figs=["F-16"]),
+    dict(no=3, region="N. AMERICA", category="EXECUTION", certainty="OFFICIAL",
+         headline="ARMY EXECUTES FORT HOOD GUNMAN; FIRST MILITARY EXECUTION SINCE 1961",
+         deck=("A 14-soldier firing squad shot Nidal Hasan at 13:14 CST; he "
+               "was pronounced dead at 13:17, with no last words."),
+         why=("WHY IT MATTERS: Hasan killed 13 at the base in 2009; it is the "
+              "first military execution in 65 years."),
+         banner="FIRST FIRING SQUAD SINCE 1945",
+         source="U.S. Army - AP",
+         scene="fort", base="dark",
+         pin=(-97.8, 31.1, "land"),
+         figs=["1961", "13:17", "13"]),
+    dict(no=4, region="WORLD", category="MARKETS", certainty="CONFIRMED",
+         headline="BITCOIN DIVES TO $40,833, THEN CLAWS BACK TO $43,018",
+         deck=("Lowest since January. Ether closed $1,328, -6.1%. "
+               "Liquidations hit $4.37bn in a day."),
+         why=None,
+         banner="$4.37BN LIQUIDATED IN A DAY",
+         source="CoinGecko - CoinGlass via AFP",
+         scene="chart", base="light",
+         pin=(-30.0, 32.0, "sea"),
+         figs=["$40,833", "$43,018", "$4.37bn", "-6.1%"],
+         chart=[("FRI EVE", 48234), ("SAT LOW", 40833), ("SAT CLOSE", 43018)],
+         chart_unit="BTC, $"),
+    dict(no=5, region="EUROPE", category="WAR", certainty="REPORTED",
+         headline="RUSSIA'S NIGHT BARRAGE HITS KANIV DAM",
+         deck=("5 dead, 40 hurt. Kyiv says all 25 cruise missiles were "
+               "downed; 123 drones also flew. Kaniv dam hit."),
+         why=None,
+         banner="25 MISSILES - 123 DRONES",
+         source="Reuters - Ukrainian officials",
+         scene="nightdam", base="dark",
+         pin=(31.5, 49.7, "land"),
+         figs=["25", "123", "5"]),
+    dict(no=6, region="AFRICA", category="ELECTION", certainty="OFFICIAL",
+         headline="BARROW LEADS GAMBIA COUNT ON 21 OF 53 SHEETS",
+         deck=("IEC sheets give Barrow 110,759 votes (55.6%) to Darboe's "
+               "55,547 (27.9%); 32 still to come."),
+         why=None,
+         banner="55.6% BARROW - 21/53 DECLARED",
+         source="IEC count - Reuters",
+         scene="split", base="light",
+         pin=(-16.6, 13.5, "land"),
+         figs=["110,759", "55.6%", "55,547", "27.9%"],
+         split=[("BARROW 55.6", 55.6), ("DARBOE 27.9", 27.9), ("OTHERS 16.5", 16.5)]),
+    dict(no=7, region="MIDDLE EAST", category="SHIPPING", certainty="REPORTED",
+         headline="TANKER ABLAZE AFTER PROJECTILE HIT OFF FUJAIRAH",
+         deck=("UKMTO says a projectile hit the tanker Desh Viraat off "
+               "Fujairah; all 33 crew safe."),
+         why=None,
+         banner="33 CREW SAFE - FIRE ABOARD",
+         source="UKMTO - Reuters",
+         scene="sea", base="light",
+         pin=(56.3, 25.1, "land"),
+         figs=["33"]),
+    dict(no=8, region="ASIA", category="SWIMMING", certainty="OFFICIAL",
+         headline="THREE WORLD RECORDS FALL IN BEIJING FINALS",
+         deck=("Marchand's 400 medley in 3:52.23, Douglas's 50 freestyle in "
+               "22.65 and a U.S. mixed relay in 3:24.88."),
+         why=None,
+         banner="3 WORLD RECORDS IN ONE NIGHT",
+         source="World Aquatics - Reuters",
+         scene="pool", base="light",
+         pin=(116.4, 39.9, "land"),
+         figs=["3:52.23", "22.65", "3:24.88"]),
+    dict(no=9, region="MIDDLE EAST", category="DISASTER", certainty="REPORTED",
+         headline="RAIN FLOODS 12 MORE GAZA TENT CAMPS",
+         deck=("Overnight rain inundated 12 camps, Gaza officials say; the UN "
+               "counts 2,800+ shelters damaged."),
+         why=None,
+         banner="12 CAMPS FLOODED OVERNIGHT",
+         source="Gaza Media Office - UN via AP",
+         scene="rain", base="dark",
+         pin=(34.3, 31.4, "land"),
+         figs=["12", "2,800+"]),
+    dict(no=10, region="OCEANIA", category="ELECTION", certainty="OFFICIAL",
+         headline="RECOUNT CONFIRMS LABOUR HOLDS WAIRARAPA",
+         deck=("The judicial recount lifts McAnulty to 19,863 votes and "
+               "confirms Labour's win, the Commission said."),
+         why=None,
+         banner="19,863 VOTES - LABOUR HOLDS",
+         source="Electoral Commission via Reuters",
+         scene="ballot", base="light",
+         pin=(175.6, -41.0, "land"),
+         figs=["19,863"]),
+    dict(no=11, region="EUROPE", category="LABOUR", certainty="CONFIRMED",
+         headline="MERCEDES DEAL SAVES GERMAN PLANTS",
+         deck=("Closures avoided; over 7bn euros will be invested. Workers "
+               "give 2.5 unpaid hours a week."),
+         why=None,
+         banner="NO CLOSURES - WEEKS OF STRIKES END",
+         source="Reuters",
+         scene="factory", base="light",
+         pin=(9.2, 48.8, "land"),
+         figs=["7bn"]),
+    dict(no=12, region="LATIN AMERICA", category="HEALTH", certainty="OFFICIAL",
+         headline="LULA'S SKIN-CANCER LESION REMOVED",
+         deck=("Surgeons in Sao Paulo also operated on both lower eyelids. "
+               "No complications; back at work Monday."),
+         why=None,
+         banner="NO COMPLICATIONS - BACK MONDAY",
+         source="Reuters",
+         scene="clinic", base="light",
+         pin=(-46.6, -23.6, "land"),
+         figs=[]),
+    dict(no=13, region="WORLD", category="EARTHQUAKE", certainty="OFFICIAL",
          headline="M6.1 QUAKE ON THE EAST PACIFIC RISE",
-         deck="05:49 UTC, 10 km deep; USGS green alert for a remote ocean ridge.",
-         caption="M6.1 - 05:49 UTC", art="scene", preset="night",
-         scene="seismic", pin=(-124, -56), pin_at=(-118, -50)),
-    dict(n=9, region="EUROPE", cert="OFFICIAL", src="ECB - Reuters",
-         headline="LAGARDE SAYS SHE WILL ACCEPT THE DAVOS CHAIR",
-         deck="Her message to ECB staff confirms it; she starts in March.",
-         caption="CHAIR FROM MARCH", art="scene", preset="chamber",
-         scene="summit", pin=(10, 47)),
-    dict(n=10, region="ASIA", cert="OFFICIAL", src="Supreme Court - ANI",
-         headline="INDIA'S TOP COURT FORMS FIVE-JUDGE BENCH",
-         deck="It will hear the challenge to the 2023 election law.",
-         caption="HEARING 8 DEC", art="scene", preset="day",
-         scene="court", pin=(77, 29), pin_at=(86, 21)),
-    dict(n=11, region="GLOBAL", cert="CONFIRMED", src="CoinGecko - AFP",
-         headline="ETHER SLIDES TO ABOUT $1,400",
-         deck="Down almost 10% on Saturday as the crypto sell-off widens.",
-         caption="-10% SATURDAY", art="kpi_bar", big="~$1,400",
-         bars=[("THU", 1598), ("SAT", 1400)],
-         pin=(103, 1)),
-    dict(n=12, region="EUROPE", cert="OFFICIAL", src="FIDE",
-         headline="GAME 10 TODAY: SINDAROV LEADS GUKESH 5.5-3.5",
-         deck="Geneva, from 14:00 UTC; first to 7.5 points takes the world title.",
-         caption="FIRST TO 7.5", art="scene", preset="chamber",
-         scene="chess", pin=(6, 46), pin_at=(-22, 43)),
-    dict(n=13, region="ASIA", cert="OFFICIAL", src="PHIVOLCS",
-         headline="M4.5 QUAKE FELT IN DAVAO CITY",
-         deck="02:53 local, off Davao Oriental; intensity IV in the city.",
-         caption="M4.5 - INTENSITY IV", art="scene", preset="day",
-         scene="seismic", pin=(126, 7)),
+         deck=("USGS puts it at 05:49 UTC, 10 km deep, on the remote "
+               "southern East Pacific Rise. Green alert."),
+         why=None,
+         banner="M6.1 - 05:49 UTC - GREEN ALERT",
+         source="USGS",
+         scene="quake", base="dark",
+         pin=(-108.0, -54.0, "sea"),
+         figs=["M6.1", "05:49 UTC", "10 km"]),
 ]
 
+# ALSO briefs — (number, macro region, certainty, text, source)
 BRIEFS = [
-    dict(n=14, region="OCEANIA", src="USGS", cert=None,
-         text="M4.9 quake 77 km ESE of Pangai, Tonga, at 04:15 UTC"),
-    dict(n=15, region="EUROPE", src="Guardian", cert=None,
-         text="UK defence secretary backs a bigger NATO shield for Ukraine's neighbours"),
-    dict(n=16, region="AFRICA", src="Reuters", cert=None,
-         text="Gambia has intercepted 8,500+ would-be migrants this year, up from 2,706 in 2025"),
-    dict(n=17, region="ASIA", src="Barrick", cert=None,
-         text="Barrick slows Reko Diq development and extends its review to mid-2027"),
-    dict(n=18, region="GLOBAL", src="CoinGecko", cert=None,
-         text="Crypto's total market value falls to about $1.67tn, down 13% in a day"),
-    dict(n=19, region="EUROPE", src="AP", cert="REPORTED",
-         text="Vatican report details abuse of nuns and friars by superiors"),
-    dict(n=20, region="EUROPE", src="AP", cert=None,
-         text="A 2,000-year-old Roman engineering work reopens after restoration"),
-    dict(n=21, region="ASIA", src="AFP", cert=None,
-         text="Japanese court recognises an overseas same-sex marriage"),
+    (14, "ASIA", "REPORTED", "China coast guard water-cannons a Philippine patrol vessel in the South China Sea", "Reuters"),
+    (15, "MIDDLE EAST", "REPORTED", "Hezbollah's Qassem calls protests in Lebanon; 80+ soldiers and police hurt", "Reuters"),
+    (16, "MIDDLE EAST", "REPORTED", "Blasts rock Sanaa after Houthi strike on Farasan port; coalition downs drones", "Al Jazeera"),
+    (17, "MIDDLE EAST", "CONFIRMED", "Coalition downs a Houthi missile and drone aimed at Riyadh early Saturday", "Reuters"),
+    (18, "N. AMERICA", "REPORTED", "FAA ground-stop fallout: 5,900 U.S. flights cancelled Saturday, 7,000 delayed", "AP"),
+    (19, "EUROPE", "REPORTED", "MI6 chief warns on AI at Doha; big tech backs the King's AI principles", "Reuters"),
+    (20, "EUROPE", "REPORTED", "Putin to skip the Miami G20; Lavrov will lead Russia's delegation", "TASS"),
+    (21, "WORLD", "OFFICIAL", "SpaceX launches the NROL-132 spy-satellite mission, 21:00 UTC", "SpaceX - NRO"),
+    (22, "MIDDLE EAST", "OFFICIAL", "Hadjar takes his first F1 pole in Abu Dhabi qualifying; race Sunday", "Formula 1"),
+    (23, "OCEANIA", "CONFIRMED", "Sydney Sixers win the WBBL final by one wicket, one ball to spare", "WBBL"),
+    (24, "EUROPE", "CONFIRMED", "Chelsea 3-0 Liverpool; Man Utd 3-1 Coventry; Barcelona 4-1 Celta", "Reuters"),
+    (25, "N. AMERICA", "OFFICIAL", "Canada's women beat Jamaica 3-1 to win the Concacaf title", "Concacaf"),
+    (26, "N. AMERICA", "CONFIRMED", "Georgia beats Texas 34-17 in the SEC title game", "AP"),
+    (27, "ASIA", "OFFICIAL", "Philippines ratifies the ASEAN extradition treaty, a founding-member first", "ASEAN Secretariat"),
+    (28, "AFRICA", "OFFICIAL", "Botswana unveils the 1,098-carat 'Cullinan Star' diamond; Geneva sale in 2027", "Botswana govt"),
+    (29, "EUROPE", "REPORTED", "Three people, incl. an 11-year-old girl, die in a Channel boat crossing", "AFP"),
+    (30, "LATIN AMERICA", "REPORTED", "El Nino flooding in Ecuador leaves 1-2 dead and 3 missing", "AP"),
+    (31, "LATIN AMERICA", "REPORTED", "Stones thrown at Machado's motorcade in Venezuela", "Al Jazeera"),
+    (32, "LATIN AMERICA", "REPORTED", "Mayoral candidate shot dead in Guatemala", "AFP"),
+    (33, "LATIN AMERICA", "REPORTED", "Bolsonaro discharged from hospital, moves to home detention", "Reuters"),
+    (34, "ASIA", "OFFICIAL", "India's top court sets a five-judge bench on the election-commission law", "ANI"),
+    (35, "EUROPE", "REPORTED", "Lagarde tells ECB staff she intends to accept the WEF chair", "Politico"),
+    (36, "EUROPE", "OFFICIAL", "Chess title match rests Saturday; Game 10 Sunday, Sindarov leads 5.5-3.5", "FIDE"),
+    (37, "EUROPE", "OFFICIAL", "Rome reopens a 2,000-year-old reservoir to the public", "AP"),
+    (38, "OCEANIA", "OFFICIAL", "M4.9 quake 77 km ESE of Pangai, Tonga, at 04:15 UTC", "USGS"),
+    (39, "AFRICA", "REPORTED", "Gambia has intercepted 8,500+ migrants this year, vs 2,706 in 2025", "Reuters"),
+    (40, "MIDDLE EAST", "CLAIM", "IRGC claims five ships ablaze in Hormuz - unverified, none named", "IRGC claim"),
 ]
 
-DATE_CHECK = [
-    ("EXCLUDED - Wed 3 Dec: Sarov blast kills 5 - US drone strike in Hormuz - "
-     "Gonzalez returns to Venezuela - Horn of Africa famine warning"),
-    ("Fri 4 Dec: Fujian fire (26 dead) - Papua toll 62 - Tunisia boat (23) - "
-     "OECD outlook - shadow-fleet summit - Mercosur - Madagascar warrant - "
-     "Choi life terms - payrolls + RBI rise (the 12/4 edition)"),
-    ("NOT YET - Gambia's result (Sun night) - chess Game 10 result (14:00 UTC) - "
-     "Beijing swim finals (tonight) - Saturday's football results"),
+DATE_CHECK_LINES = [
+    ("NOT 5 DEC:", "Vatican report (3 Dec) - Sarov blast (3 Dec) - Japan ruling (1 Dec) - Fujian fire, 26 dead (4 Dec) - Papua toll 62 (4 Dec) - U.S. payrolls, RBI hike (4 Dec) - Davao quake (4 Dec)"),
+    ("CARRIED OVER:", "the Hormuz F-16 - crashed 4 Dec; CENTCOM confirmed the pilot's rescue on 5 Dec (story 2)"),
+    ("NOT YET:", "Gambia's winner (Sun night) - chess Game 10 (Sun) - Abu Dhabi GP (Sun) - Mexico protests, Peru runoffs (Sun)"),
 ]
 
-LEGEND = ("CONFIRMED = 2+ outlets - OFFICIAL = on the record - REPORTED = one "
-          "outlet or officials' figures - CLAIM = one side's account. Scenes are "
-          "drawn illustrations, not photographs. Pins mark the featured stories 1-13.")
+LEGEND = ("CONFIRMED = 2+ outlets - OFFICIAL = on the record - REPORTED = one outlet - "
+          "CLAIM = one side's account - Scenes are drawn illustrations, not photographs")
+
+MAP_PLACES = ("1 REKO DIQ - 2 HORMUZ - 3 FORT HOOD - 4 GLOBAL - 5 KANIV - 6 BANJUL - "
+              "7 FUJAIRAH - 8 BEIJING - 9 GAZA - 10 WAIRARAPA - 11 STUTTGART - "
+              "12 SAO PAULO - 13 E. PACIFIC RISE")
+
+# Dotted world map: land spans per row of an 82 x 28 grid.
+# Column c covers lon [-180 + 4.39c, -180 + 4.39(c+1)); row r covers
+# lat (82 - 5r) down to (82 - 5(r+1)). Authored from the geography so
+# the Arabia/Gulf coastline follows the same projection as the pins.
+MAP_SPANS = {
+    0:  [(6, 9), (11, 13), (21, 27), (44, 44), (47, 49), (51, 53), (58, 60), (64, 66), (70, 72), (76, 79)],
+    1:  [(7, 16), (22, 28), (46, 56), (58, 68), (70, 80)],
+    2:  [(0, 5), (8, 20), (23, 29), (43, 46), (47, 81)],
+    3:  [(0, 6), (8, 22), (25, 28), (36, 37), (43, 47), (48, 81)],
+    4:  [(1, 4), (9, 24), (26, 26), (40, 41), (44, 46), (48, 78), (79, 81)],
+    5:  [(10, 25), (40, 47), (48, 77), (78, 80)],
+    6:  [(11, 26), (39, 47), (48, 73)],
+    7:  [(11, 25), (39, 46), (48, 52), (53, 74)],
+    8:  [(11, 24), (39, 44), (45, 47), (48, 58), (59, 71), (73, 74)],
+    9:  [(12, 23), (36, 45), (46, 49), (50, 55), (56, 59), (60, 72)],
+    10: [(14, 22), (35, 46), (47, 54), (55, 58), (58, 61), (62, 71)],
+    11: [(12, 15), (34, 47), (49, 54), (55, 58), (59, 63), (64, 66), (70, 70)],
+    12: [(12, 13), (34, 48), (56, 57), (62, 65), (69, 70)],
+    13: [(12, 12), (35, 48), (62, 64), (69, 69)],
+    14: [(25, 30), (36, 47), (64, 66), (68, 71)],
+    15: [(25, 31), (33, 33), (37, 46), (63, 66), (68, 72)],
+    16: [(25, 33), (38, 45), (65, 69), (71, 74)],
+    17: [(25, 32), (38, 45), (71, 75)],
+    18: [(26, 32), (39, 45), (68, 71), (73, 74)],
+    19: [(26, 32), (39, 45), (47, 47), (66, 75)],
+    20: [(26, 31), (39, 44), (47, 47), (65, 75)],
+    21: [(26, 30), (40, 44), (65, 74)],
+    22: [(27, 30), (40, 43), (66, 73)],
+    23: [(27, 29), (67, 72), (79, 80)],
+    24: [(27, 28), (74, 75), (79, 81)],
+    25: [(27, 27), (78, 79)],
+    26: [(27, 27)],
+    27: [(27, 27)],
+}
